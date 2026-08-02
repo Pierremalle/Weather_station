@@ -1,0 +1,3 @@
+{
+  "wireviz.path": "${workspaceFolder}/.venv/bin/wireviz"
+}

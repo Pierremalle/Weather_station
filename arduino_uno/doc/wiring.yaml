@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/wireviz/WireViz/master/src/wireviz/wireviz.schema.json
+
+options:
+  bgcolor: white
+
+connectors:
+  ARDUINO:
+    type: Arduino UNO R4 WiFi
+    pincount: 8
+    pinlabels: [5V, GND, D3, D4, D5, D6, D7, GND_2]
+
+  KY015:
+    type: KY-015 (DHT11 Temp and Humidity)
+    pincount: 3
+    pinlabels: [S, VCC, GND]
+
+  KY009:
+    type: KY-009 (RGB LED SMD)
+    pincount: 4
+    pinlabels: [GND, R, G, B]
+
+cables:
+  cable_sensor:
+    wirecount: 3
+    colors: [YL, RD, BK]
+
+  cable_rgb:
+    wirecount: 4
+    colors: [BK, RD, GN, BU]
+
+connections:
+  - - ARDUINO: [D7, 5V, GND]
+    - cable_sensor: [1, 2, 3]
+    - KY015: [S, VCC, GND]
+
+  - - ARDUINO: [GND_2, D3, D4, D5]
+    - cable_rgb: [1, 2, 3, 4]
+    - KY009: [GND, B, R, G]
